@@ -1,8 +1,11 @@
 import numpy as np
-from sklearn.naive_bayes import MultinomialNB
+from sklearn.naive_bayes import MultinomialNB, ComplementNB
+from sklearn.svm import LinearSVC
 from sklearn.linear_model import LogisticRegression, SGDClassifier
+from sklearn.neural_network import MLPClassifier
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import f1_score
+from sklearn.preprocessing import LabelEncoder
 import pandas as pd
 from scipy import sparse
 from collections import Counter
@@ -13,16 +16,38 @@ from tqdm.auto import tqdm
 def evaluate_models(X_train_vec, X_test_vec, y_train, y_test, representation_name):
     models = {
         'Naive Bayes': MultinomialNB(),
+        'Complement Naive Bayes': ComplementNB(),
         'Logistic Regression': LogisticRegression(class_weight='balanced', max_iter=1000, random_state= 42),
-        'SGD Classifier (SVM)': SGDClassifier(class_weight='balanced', loss='log_loss', max_iter=1000),
-        #'Random Forest': RandomForestClassifier(class_weight='balanced', n_estimators=50, random_state=42)
+        'SGD Logistic Regression': SGDClassifier(
+            class_weight='balanced',
+            loss='log_loss',
+            max_iter=1000,
+            random_state=42,
+        ),
+        'Linear SVM': LinearSVC(class_weight='balanced', random_state=42),
+        
+        'Neural Network (MLP)': MLPClassifier(hidden_layer_sizes=(128,),activation='relu',solver='adam',
+            alpha=1e-4,
+            batch_size=256,
+            learning_rate_init=1e-3,
+            max_iter=100,
+            early_stopping=True,
+            validation_fraction=0.1,
+            n_iter_no_change=5,
+            random_state=42,
+        ),
+        'Random Forest': RandomForestClassifier(class_weight='balanced', n_estimators=50, random_state=42)
     }
     
     results = []
     
     for name, model in models.items():
-        # O Naive Bayes rebenta se houver valores negativos (Word2Vec / GloVe)
-        if name == 'Naive Bayes':
+        if name == 'Neural Network (MLP)' and not sparse.issparse(X_train_vec):
+            print(f"Skipping {name}: this baseline only uses it with sparse matrices.")
+            continue
+
+        # Naive Bayes models need non-negative features, so they are skipped for Word2Vec / GloVe
+        if name in ('Naive Bayes', 'Complement Naive Bayes'):
 
             if sparse.issparse(X_train_vec):
                 has_negative = (X_train_vec.data < 0).any()
@@ -30,13 +55,20 @@ def evaluate_models(X_train_vec, X_test_vec, y_train, y_test, representation_nam
                 has_negative = (X_train_vec < 0).any()
 
             if has_negative:
-                print(f"A saltar {name}: existem valores negativos.")
+                print(f"Skipping {name}: the features contain negative values.")
                 continue
             
             
         print(f"Training {name} with {representation_name}...")
-        model.fit(X_train_vec, y_train)
-        preds = model.predict(X_test_vec)
+        if name == 'Neural Network (MLP)':
+            label_encoder = LabelEncoder()
+            y_train_encoded = label_encoder.fit_transform(pd.Series(y_train).astype(str))
+            model.fit(X_train_vec, y_train_encoded)
+            preds_encoded = model.predict(X_test_vec)
+            preds = label_encoder.inverse_transform(preds_encoded)
+        else:
+            model.fit(X_train_vec, y_train)
+            preds = model.predict(X_test_vec)
         score = f1_score(y_test, preds, average='macro')
         
         results.append({
@@ -49,17 +81,17 @@ def evaluate_models(X_train_vec, X_test_vec, y_train, y_test, representation_nam
 
 def document_vector(word2vec_model, doc):
     """
-    Recebe uma música (lista de palavras) e o modelo de embeddings.
-    Devolve a média dos vetores das palavras. Se a palavra não existir, ignora.
+    Takes a song (list of words) and a word embedding model.
+    Returns the mean of the word vectors. Words missing from the vocabulary are ignored.
     """
-    # Filtra as palavras da música que existem no vocabulário do modelo
+    # Keep only the words that exist in the model vocabulary
     words_in_vocab = [word for word in doc if word in word2vec_model.key_to_index]
     
     if not words_in_vocab:
-        # Se a música estiver vazia ou com palavras estranhas, devolve zeros
+        # Empty song or no known words: return a zero vector
         return np.zeros(word2vec_model.vector_size)
     
-    # Faz a média dos vetores dessas palavras
+    # Average the vectors of those words
     return np.mean(word2vec_model[words_in_vocab], axis=0)
 
 def create_cooccurrence_matrix(texts, max_vocab_size: int = 520, window_size: int = 8):

@@ -150,10 +150,10 @@ def cooccurrence_matrix_sentence_generator(preproc_sentences, top_n=30):
 
 def plot_genre_cooccurrence(genre_name, texts, labels, top_n=20):
     """
-    Gera a matriz de co-ocorrência e o Heatmap igual ao do professor, 
-    mas otimizado para as top N palavras de um género musical.
+    Build the co-occurrence matrix and plot it as a heatmap (as in practical class 4),
+    restricted to the top N words of one musical genre.
     """
-    print(f"A preparar dados para o género: {genre_name.upper()}...")
+    print(f"Preparing data for genre: {genre_name.upper()}...")
     
     if not texts.index.equals(labels.index):
         raise ValueError("texts and labels must have matching indexes.")
@@ -165,12 +165,12 @@ def plot_genre_cooccurrence(genre_name, texts, labels, top_n=20):
     if co_matrix_df.empty:
         raise ValueError(f"No processed lyrics found for genre {genre_name!r}.")
     
-    # 5. GERAR O HEATMAP (Exatamente igual à imagem do stor)
-    # Criar máscara para o triângulo superior
+    # Plot the heatmap
+    # Mask the upper triangle (the matrix is symmetric)
     mask = np.triu(np.ones_like(co_matrix_df, dtype=bool))
     
     plt.figure(figsize=(20, 20))
-    # sns.heatmap com a paleta Greens e a mask do professor
+    # Heatmap of the lower triangle
     sns.heatmap(co_matrix_df, cmap="Greens", mask=mask, annot=False)
     plt.title(f"Co-occurrence Matrix Heatmap: {genre_name.upper()} (Top {top_n} Words)", fontsize=20, fontweight='bold')
     plt.show()

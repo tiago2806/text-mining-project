@@ -1,4 +1,5 @@
 import re
+import unicodedata
 import nltk
 from langdetect import detect, LangDetectException
 
@@ -26,12 +27,17 @@ def verify_language(dataset, column):
 
 def clean_text(dataset,column, emojis = True, hashtags = True, mentions = True,
                   urls = True, html_tags = True, square_brackets = True, newlines = True,
-                  whitespaces = True, apostrophes=False, punctuation=True):
+                  whitespaces = True, apostrophes=False, punctuation=True, accents=True):
 
     cleaned_col = dataset[column].astype(str).copy() 
 
     # Normalize typographic apostrophes before later contraction expansion.
     cleaned_col = cleaned_col.str.replace(r"[\u2018\u2019\u02BC\uFF07]", "'", regex=True)
+    
+    if accents:
+        # Strip accents ("café" -> "cafe") so the punctuation step does not split words in two.
+        cleaned_col = cleaned_col.apply(
+            lambda x: "".join(ch for ch in unicodedata.normalize("NFKD", x) if not unicodedata.combining(ch)))
     
     if emojis:
         cleaned_col = cleaned_col.apply(
@@ -76,14 +82,21 @@ def clean_text(dataset,column, emojis = True, hashtags = True, mentions = True,
     return cleaned_col
 
 
-def lemmatize_function(token, list_pos=["n","v","a","r","s"]):
-    """Lemmatize one token with WordNet, trying each part of speech in list_pos in turn:
-    n (noun), v (verb), a (adjective), r (adverb), s (satellite adjective)."""
+def lemmatize_function(token):
+    """Lemmatize one token with WordNet as a noun."""
 
-    wordnet_lem = nltk.stem.WordNetLemmatizer()
-    for arg_1 in list_pos:
-        token = wordnet_lem.lemmatize(token, arg_1)
-    return token
+    return nltk.stem.WordNetLemmatizer().lemmatize(token, "n")
+
+wordnet_lem = nltk.stem.WordNetLemmatizer()
+
+def get_wordnet_pos(tag):
+    if tag.startswith('J'):
+        return 'a'
+    elif tag.startswith('V'):
+        return 'v'
+    elif tag.startswith('R'):
+        return 'r'
+    return 'n'
 
 
 def normalize_text(text,print_output = False, normalize_contractions = True,
@@ -137,15 +150,22 @@ def normalize_text(text,print_output = False, normalize_contractions = True,
     tokenized_text = nltk.tokenize.word_tokenize(text)
     tokenized_text = [token for token in tokenized_text if re.search(r"[A-Za-z0-9]", token)]
 
+    # 1. POS tagging on the full sentence context (before removing stopwords)
+    tagged_tokens = nltk.pos_tag(tokenized_text)
+
+    # 2. First stopword pass
     all_stopwords = set()
     if remove_stopwords:
-            all_stopwords = set(nltk.corpus.stopwords.words("english"))
-            if custom_stopwords:
-                all_stopwords.update(custom_stopwords)
-            tokenized_text = [token for token in tokenized_text if token not in all_stopwords]
+        all_stopwords = set(nltk.corpus.stopwords.words("english"))
+        if custom_stopwords:
+            all_stopwords.update(custom_stopwords)
+        tagged_tokens = [(w, t) for w, t in tagged_tokens if w not in all_stopwords]
 
+    # 3. Lemmatization guided by the POS tag
     if lemmatize:
-            tokenized_text = [lemmatize_function(token, list_pos=list_pos) for token in tokenized_text]
+        tokenized_text = [wordnet_lem.lemmatize(w, get_wordnet_pos(t)) for w, t in tagged_tokens]
+    else:
+        tokenized_text = [w for w, _ in tagged_tokens]
 
     if remove_stopwords:
         tokenized_text = [token for token in tokenized_text if token not in all_stopwords]
@@ -163,5 +183,49 @@ def normalize_text(text,print_output = False, normalize_contractions = True,
         return " ".join(tokenized_text)
     
 
+# Ordered so that the more specific labels are matched first ("pre-chorus" before "chorus").
+SECTION_TAG_LABELS = [
+    ("pre chorus", "pre_chorus"), ("post chorus", "post_chorus"), ("chorus", "chorus"),
+    ("verse", "verse"), ("hook", "hook"), ("bridge", "bridge"), ("intro", "intro"),
+    ("outro", "outro"), ("refrain", "refrain"), ("interlude", "interlude"),
+    ("skit", "skit"), ("breakdown", "breakdown"), ("instrumental", "instrumental"),
+]
 
+
+def normalize_section_tag(tag):
+    """Map the text inside one [...] tag to a list of normalized labels.
+
+    Example: "Verse 2: Snoop Dogg" -> ["verse", "artist_credit"]
+    """
+    tag = tag.lower().strip()
+    if not re.search(r"[a-z]", tag):
+        return []                      # e.g. "[?]" or "[2x]" without letters
+
+    labels = []
+    if ":" in tag and tag.split(":", 1)[1].strip():
+        labels.append("artist_credit")  # section credited to a named artist
+
+    section = re.sub(r"[^a-z ]", " ", tag.split(":", 1)[0])
+    section = re.sub(r"\s+", " ", section).strip()
+    for pattern, label in SECTION_TAG_LABELS:
+        if pattern in section:
+            return [label] + labels
+    return ["other_tag"] + labels
+
+
+def extract_section_tags(dataset, column):
+    """Return a space-separated string with the normalized [...] section tags of each lyric.
+
+    Tags are kept in order of appearance (repetitions included), so the column can be
+    used both for counts and as input to a CountVectorizer. Lyrics without tags get "".
+    """
+    tag_pattern = re.compile(r"\[([^\]\n]{1,80})\]")
+
+    def tags_of(text):
+        labels = []
+        for tag in tag_pattern.findall(str(text)):
+            labels.extend(normalize_section_tag(tag))
+        return " ".join(labels)
+
+    return dataset[column].astype(str).apply(tags_of)
 
