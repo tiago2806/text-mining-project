@@ -1,0 +1,15 @@
+# Python 3.13.7. Install with: pip install -r requirements.txt
+# NLTK resources (punkt, stopwords, wordnet, POS tagger, vader_lexicon) are downloaded by the notebooks themselves.
+pandas==2.3.2
+numpy==2.3.3
+scipy==1.16.2
+scikit-learn==1.7.2
+nltk==3.10.3
+langdetect==1.0.9
+textblob==0.19.0
+gensim==4.4.0
+tqdm==4.70.1
+matplotlib==3.10.6
+seaborn==0.13.2
+plotly==6.6.0
+ipykernel==6.30.1
