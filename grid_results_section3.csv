@@ -1,61 +1,57 @@
-Lyrics version,Representation,Model,Macro F1-Score
-lyrics_cleaned,Bag of Words,Naive Bayes,0.451
-lyrics_cleaned,Bag of Words,Logistic Regression,0.4389
-lyrics_cleaned,Bag of Words,SGD Logistic Regression,0.4291
-lyrics_cleaned,Bag of Words,Linear SVM,0.4232
-lyrics_lemmatized_with_stopwords,Bag of Words,Naive Bayes,0.4488
-lyrics_lemmatized_with_stopwords,Bag of Words,Logistic Regression,0.4402
-lyrics_lemmatized_with_stopwords,Bag of Words,Linear SVM,0.4252
-lyrics_lemmatized_with_stopwords,Bag of Words,SGD Logistic Regression,0.4223
-lyrics_lemmatized_no_stopwords,Bag of Words,Naive Bayes,0.454
-lyrics_lemmatized_no_stopwords,Bag of Words,SGD Logistic Regression,0.4354
-lyrics_lemmatized_no_stopwords,Bag of Words,Logistic Regression,0.4301
-lyrics_lemmatized_no_stopwords,Bag of Words,Linear SVM,0.4117
-lyrics_cleaned,TF-IDF,SGD Logistic Regression,0.492
-lyrics_cleaned,TF-IDF,Logistic Regression,0.4826
-lyrics_cleaned,TF-IDF,Linear SVM,0.4822
-lyrics_cleaned,TF-IDF,Naive Bayes,0.3946
-lyrics_lemmatized_with_stopwords,TF-IDF,SGD Logistic Regression,0.4926
-lyrics_lemmatized_with_stopwords,TF-IDF,Logistic Regression,0.4806
-lyrics_lemmatized_with_stopwords,TF-IDF,Linear SVM,0.4786
-lyrics_lemmatized_with_stopwords,TF-IDF,Naive Bayes,0.3926
-lyrics_lemmatized_no_stopwords,TF-IDF,SGD Logistic Regression,0.4889
-lyrics_lemmatized_no_stopwords,TF-IDF,Logistic Regression,0.4677
-lyrics_lemmatized_no_stopwords,TF-IDF,Linear SVM,0.4633
-lyrics_lemmatized_no_stopwords,TF-IDF,Naive Bayes,0.3768
-lyrics_cleaned,Word2Vec Skip-gram,SGD Logistic Regression,0.4784
-lyrics_cleaned,Word2Vec Skip-gram,Linear SVM,0.4693
-lyrics_cleaned,Word2Vec Skip-gram,Logistic Regression,0.4216
-lyrics_lemmatized_with_stopwords,Word2Vec Skip-gram,SGD Logistic Regression,0.474
-lyrics_lemmatized_with_stopwords,Word2Vec Skip-gram,Linear SVM,0.4618
-lyrics_lemmatized_with_stopwords,Word2Vec Skip-gram,Logistic Regression,0.4104
-lyrics_lemmatized_no_stopwords,Word2Vec Skip-gram,SGD Logistic Regression,0.4717
-lyrics_lemmatized_no_stopwords,Word2Vec Skip-gram,Linear SVM,0.4589
-lyrics_lemmatized_no_stopwords,Word2Vec Skip-gram,Logistic Regression,0.4088
-lyrics_cleaned,Word2Vec CBOW,SGD Logistic Regression,0.4606
-lyrics_cleaned,Word2Vec CBOW,Linear SVM,0.4517
-lyrics_cleaned,Word2Vec CBOW,Logistic Regression,0.4073
-lyrics_lemmatized_with_stopwords,Word2Vec CBOW,SGD Logistic Regression,0.4565
-lyrics_lemmatized_with_stopwords,Word2Vec CBOW,Linear SVM,0.4477
-lyrics_lemmatized_with_stopwords,Word2Vec CBOW,Logistic Regression,0.4024
-lyrics_lemmatized_no_stopwords,Word2Vec CBOW,SGD Logistic Regression,0.4617
-lyrics_lemmatized_no_stopwords,Word2Vec CBOW,Linear SVM,0.4474
-lyrics_lemmatized_no_stopwords,Word2Vec CBOW,Logistic Regression,0.3973
-lyrics_cleaned,Doc2Vec,Linear SVM,0.4781
-lyrics_cleaned,Doc2Vec,SGD Logistic Regression,0.4618
-lyrics_cleaned,Doc2Vec,Logistic Regression,0.4103
-lyrics_lemmatized_with_stopwords,Doc2Vec,Linear SVM,0.4651
-lyrics_lemmatized_with_stopwords,Doc2Vec,SGD Logistic Regression,0.4402
-lyrics_lemmatized_with_stopwords,Doc2Vec,Logistic Regression,0.4069
-lyrics_lemmatized_no_stopwords,Doc2Vec,Linear SVM,0.461
-lyrics_lemmatized_no_stopwords,Doc2Vec,SGD Logistic Regression,0.4437
-lyrics_lemmatized_no_stopwords,Doc2Vec,Logistic Regression,0.4011
-lyrics_cleaned,GloVe Pre-trained,Linear SVM,0.3971
-lyrics_cleaned,GloVe Pre-trained,SGD Logistic Regression,0.3711
-lyrics_cleaned,GloVe Pre-trained,Logistic Regression,0.3541
-lyrics_lemmatized_with_stopwords,GloVe Pre-trained,Linear SVM,0.4074
-lyrics_lemmatized_with_stopwords,GloVe Pre-trained,SGD Logistic Regression,0.3837
-lyrics_lemmatized_with_stopwords,GloVe Pre-trained,Logistic Regression,0.3631
-lyrics_lemmatized_no_stopwords,GloVe Pre-trained,SGD Logistic Regression,0.4087
-lyrics_lemmatized_no_stopwords,GloVe Pre-trained,Linear SVM,0.4033
-lyrics_lemmatized_no_stopwords,GloVe Pre-trained,Logistic Regression,0.3624
+Representation,Model,Macro F1-Score,Lyrics version,Train F1,Overfitting
+Bag of Words,Naive Bayes,0.45,lyrics_cleaned,,
+Bag of Words,Logistic Regression,0.4448,lyrics_cleaned,,
+Bag of Words,SGD Logistic Regression,0.4388,lyrics_cleaned,,
+Bag of Words,Linear SVM,0.4307,lyrics_cleaned,,
+Bag of Words,Naive Bayes,0.4494,lyrics_normalized,,
+Bag of Words,Logistic Regression,0.4428,lyrics_normalized,,
+Bag of Words,Linear SVM,0.4274,lyrics_normalized,,
+Bag of Words,SGD Logistic Regression,0.4262,lyrics_normalized,,
+Bag of Words,Naive Bayes,0.4488,lyrics_lemmatized_with_stopwords,,
+Bag of Words,Logistic Regression,0.447,lyrics_lemmatized_with_stopwords,,
+Bag of Words,SGD Logistic Regression,0.4319,lyrics_lemmatized_with_stopwords,,
+Bag of Words,Linear SVM,0.4295,lyrics_lemmatized_with_stopwords,,
+Bag of Words,Naive Bayes,0.4582,lyrics_lemmatized_no_stopwords,,
+Bag of Words,SGD Logistic Regression,0.4361,lyrics_lemmatized_no_stopwords,,
+Bag of Words,Logistic Regression,0.4338,lyrics_lemmatized_no_stopwords,,
+Bag of Words,Linear SVM,0.417,lyrics_lemmatized_no_stopwords,,
+TF-IDF,Naive Bayes,0.397,lyrics_cleaned,0.4104,0.0134
+TF-IDF,Logistic Regression,0.4862,lyrics_cleaned,0.6558,0.1696
+TF-IDF,SGD Logistic Regression,0.4922,lyrics_cleaned,0.5395,0.0472
+TF-IDF,Linear SVM,0.4815,lyrics_cleaned,0.8877,0.4062
+TF-IDF,Naive Bayes,0.3953,lyrics_normalized,0.4085,0.0132
+TF-IDF,Logistic Regression,0.4844,lyrics_normalized,0.6523,0.1679
+TF-IDF,SGD Logistic Regression,0.4923,lyrics_normalized,0.5379,0.0456
+TF-IDF,Linear SVM,0.4855,lyrics_normalized,0.886,0.4005
+TF-IDF,Naive Bayes,0.3931,lyrics_lemmatized_with_stopwords,0.406,0.0129
+TF-IDF,Logistic Regression,0.4849,lyrics_lemmatized_with_stopwords,0.6494,0.1645
+TF-IDF,SGD Logistic Regression,0.4939,lyrics_lemmatized_with_stopwords,0.5373,0.0434
+TF-IDF,Linear SVM,0.4818,lyrics_lemmatized_with_stopwords,0.8838,0.402
+TF-IDF,Naive Bayes,0.3786,lyrics_lemmatized_no_stopwords,0.3974,0.0188
+TF-IDF,Logistic Regression,0.4738,lyrics_lemmatized_no_stopwords,0.656,0.1822
+TF-IDF,SGD Logistic Regression,0.4943,lyrics_lemmatized_no_stopwords,0.5435,0.0492
+TF-IDF,Linear SVM,0.4633,lyrics_lemmatized_no_stopwords,0.8846,0.4213
+Word2Vec Skip-gram,Logistic Regression,0.4191,lyrics_cleaned,0.4232,0.0041
+Word2Vec Skip-gram,SGD Logistic Regression,0.4868,lyrics_cleaned,0.4897,0.0028
+Word2Vec Skip-gram,Linear SVM,0.4718,lyrics_cleaned,0.4737,0.002
+Word2Vec Skip-gram,Logistic Regression,0.4098,lyrics_normalized,0.4133,0.0035
+Word2Vec Skip-gram,SGD Logistic Regression,0.474,lyrics_normalized,0.4759,0.0019
+Word2Vec Skip-gram,Linear SVM,0.4598,lyrics_normalized,0.4635,0.0037
+Word2Vec Skip-gram,Logistic Regression,0.4095,lyrics_lemmatized_with_stopwords,0.4108,0.0012
+Word2Vec Skip-gram,SGD Logistic Regression,0.4708,lyrics_lemmatized_with_stopwords,0.4736,0.0028
+Word2Vec Skip-gram,Linear SVM,0.4582,lyrics_lemmatized_with_stopwords,0.4612,0.003
+Word2Vec Skip-gram,Logistic Regression,0.4051,lyrics_lemmatized_no_stopwords,0.4075,0.0024
+Word2Vec Skip-gram,SGD Logistic Regression,0.4749,lyrics_lemmatized_no_stopwords,0.4809,0.0059
+Word2Vec Skip-gram,Linear SVM,0.4587,lyrics_lemmatized_no_stopwords,0.4605,0.0018
+Word2Vec CBOW,Logistic Regression,0.4109,lyrics_cleaned,0.4117,0.0008
+Word2Vec CBOW,SGD Logistic Regression,0.4311,lyrics_cleaned,0.4341,0.003
+Word2Vec CBOW,Linear SVM,0.4561,lyrics_cleaned,0.4581,0.002
+Word2Vec CBOW,Logistic Regression,0.4,lyrics_normalized,0.4013,0.0012
+Word2Vec CBOW,SGD Logistic Regression,0.4395,lyrics_normalized,0.439,-0.0005
+Word2Vec CBOW,Linear SVM,0.4512,lyrics_normalized,0.45,-0.0011
+Word2Vec CBOW,Logistic Regression,0.402,lyrics_lemmatized_with_stopwords,0.4002,-0.0018
+Word2Vec CBOW,SGD Logistic Regression,0.4253,lyrics_lemmatized_with_stopwords,0.4294,0.0042
+Word2Vec CBOW,Linear SVM,0.4505,lyrics_lemmatized_with_stopwords,0.4492,-0.0013
+Word2Vec CBOW,Logistic Regression,0.3973,lyrics_lemmatized_no_stopwords,0.3975,0.0002
+Word2Vec CBOW,SGD Logistic Regression,0.4175,lyrics_lemmatized_no_stopwords,0.4192,0.0018
+Word2Vec CBOW,Linear SVM,0.4463,lyrics_lemmatized_no_stopwords,0.4498,0.0035
