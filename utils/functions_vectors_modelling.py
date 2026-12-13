@@ -1,12 +1,9 @@
 # Standard library
 import os
-import pickle
-import time
 
 # Data handling
 import numpy as np
 import pandas as pd
-from scipy import sparse
 
 # Machine learning
 from sklearn.ensemble import RandomForestClassifier
@@ -212,3 +209,38 @@ def result_row(step, scores, train_scores, keep):
     train_mean = np.mean(list(train_scores.values()))
     return {"Step": step, **scores, "Mean val F1": round(val_mean, 4), "Mean train F1": round(train_mean, 4),
             "Overfitting": round(train_mean - val_mean, 4), "Kept": keep}
+
+
+
+
+def best_of_each_representation(results, dummy_f1):
+    """The best grid result of each representation, and how many times better than the dummy it is."""
+    best = results.sort_values("Macro F1-Score", ascending=False).drop_duplicates("Representation")
+    best = best.reset_index(drop=True)
+    best["Times the Dummy"] = (best["Macro F1-Score"] / dummy_f1).round(1)
+    return best
+
+
+def version_summary(results, versions):
+    """Mean and best grid score of each lyrics version, over all the representations and models."""
+    summary = results.groupby("Lyrics version")["Macro F1-Score"].agg(["mean", "max"]).round(4)
+    return summary.loc[versions]
+
+
+def tuning_table(best_default, search_path, chosen_candidates):
+    """Best grid result (default parameters) of each representation next to the tuned candidate we chose.
+    chosen_candidates: {representation: row of the random search CSV}."""
+    search = pd.read_csv(search_path)
+    chosen = search.loc[list(chosen_candidates.values())].set_index("Representation")
+    default = best_default.set_index("Representation")
+    table = pd.DataFrame({
+        "Lyrics version": default["Lyrics version"],
+        "Default model": default["Model"],
+        "Default Macro F1": default["Macro F1-Score"],
+        "Default overfitting": default["Overfitting"],
+        "Chosen tuned model": chosen["Model"],
+        "Tuned Macro F1": chosen["Macro F1-Score"],
+        "Tuned overfitting": chosen["Overfitting"],
+    })
+    table["Gain from tuning"] = (table["Tuned Macro F1"] - table["Default Macro F1"]).round(4)
+    return table.sort_values("Tuned Macro F1", ascending=False)

@@ -60,3 +60,19 @@ def plot_rank_frequency(occurrences_per_word, songs_per_word):
     axes[1].set_ylabel("Number of distinct words")
     plt.tight_layout()
     plt.show()
+
+
+
+def plot_grid_heatmap(results, versions, dummy_f1):
+    """Heatmap of the grid: one row per representation and model, one column per lyrics version (Macro F1)."""
+    data = results.pivot_table(index=["Representation", "Model"], columns="Lyrics version", values="Macro F1-Score")
+    data = data[versions]                                                  # columns in the order of the preprocessing
+    data = data.loc[data.max(axis=1).sort_values(ascending=False).index]  # best combinations at the top
+    plt.figure(figsize=(9, 10))
+    sns.heatmap(data, annot=True, fmt=".3f", cmap="Blues", linewidths=0.5, cbar_kws={"label": "Validation Macro F1"})
+    plt.title(f"Macro F1 by Lyrics Version, Representation and Model (Dummy = {dummy_f1})",
+              fontsize=14, fontweight="bold")
+    plt.xlabel("Lyrics version")
+    plt.ylabel("Representation | Model")
+    plt.tight_layout()
+    plt.show()

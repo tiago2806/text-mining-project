@@ -55,3 +55,27 @@ Word2Vec CBOW,Linear SVM,0.4505,lyrics_lemmatized_with_stopwords,0.4492,-0.0013
 Word2Vec CBOW,Logistic Regression,0.3973,lyrics_lemmatized_no_stopwords,0.3975,0.0002
 Word2Vec CBOW,SGD Logistic Regression,0.4175,lyrics_lemmatized_no_stopwords,0.4192,0.0018
 Word2Vec CBOW,Linear SVM,0.4463,lyrics_lemmatized_no_stopwords,0.4498,0.0035
+Doc2Vec,Logistic Regression,0.4142,lyrics_cleaned,0.433,0.0188
+Doc2Vec,SGD Logistic Regression,0.4611,lyrics_cleaned,0.4711,0.01
+Doc2Vec,Linear SVM,0.4817,lyrics_cleaned,0.4896,0.0079
+Doc2Vec,Logistic Regression,0.4028,lyrics_normalized,0.4247,0.0219
+Doc2Vec,SGD Logistic Regression,0.4499,lyrics_normalized,0.4609,0.0109
+Doc2Vec,Linear SVM,0.4707,lyrics_normalized,0.4789,0.0081
+Doc2Vec,Logistic Regression,0.4029,lyrics_lemmatized_with_stopwords,0.4244,0.0214
+Doc2Vec,SGD Logistic Regression,0.4457,lyrics_lemmatized_with_stopwords,0.465,0.0193
+Doc2Vec,Linear SVM,0.4631,lyrics_lemmatized_with_stopwords,0.478,0.0149
+Doc2Vec,Logistic Regression,0.402,lyrics_lemmatized_no_stopwords,0.419,0.017
+Doc2Vec,SGD Logistic Regression,0.4426,lyrics_lemmatized_no_stopwords,0.4533,0.0107
+Doc2Vec,Linear SVM,0.4637,lyrics_lemmatized_no_stopwords,0.4703,0.0066
+GloVe Pre-trained,Logistic Regression,0.3617,lyrics_cleaned,0.3662,0.0046
+GloVe Pre-trained,SGD Logistic Regression,0.3905,lyrics_cleaned,0.3968,0.0063
+GloVe Pre-trained,Linear SVM,0.4063,lyrics_cleaned,0.4131,0.0068
+GloVe Pre-trained,Logistic Regression,0.3657,lyrics_normalized,0.3693,0.0036
+GloVe Pre-trained,SGD Logistic Regression,0.3751,lyrics_normalized,0.3804,0.0053
+GloVe Pre-trained,Linear SVM,0.4091,lyrics_normalized,0.4144,0.0053
+GloVe Pre-trained,Logistic Regression,0.3654,lyrics_lemmatized_with_stopwords,0.3683,0.003
+GloVe Pre-trained,SGD Logistic Regression,0.3747,lyrics_lemmatized_with_stopwords,0.3789,0.0042
+GloVe Pre-trained,Linear SVM,0.4083,lyrics_lemmatized_with_stopwords,0.4132,0.0048
+GloVe Pre-trained,Logistic Regression,0.3615,lyrics_lemmatized_no_stopwords,0.3631,0.0016
+GloVe Pre-trained,SGD Logistic Regression,0.4103,lyrics_lemmatized_no_stopwords,0.4117,0.0014
+GloVe Pre-trained,Linear SVM,0.4066,lyrics_lemmatized_no_stopwords,0.4075,0.0009
