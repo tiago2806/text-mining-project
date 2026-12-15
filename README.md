@@ -37,7 +37,7 @@ flowchart TD
 | Notebook | What it does |
 |---|---|
 | `01 Introduction` | Abstract, goals, literature review and expected results |
-| `02 Data Exploration and Preprocessing` | Explores the songs and prepares one version of the lyrics for each task |
+| `02 Data Exploration and Preprocessing` | Explores the songs and prepares the lyrics for each task |
 | `03 Vectorization and Modelling` | Compares text representations and models, tunes the best one and predicts the test set |
 | `04 Sentiment Analysis` | Scores the lyrics and answers four research questions |
 | `05 Conclusion` | Compares the results with what we expected |
@@ -58,7 +58,7 @@ Notes:
 
 * An internet connection is needed the first time, to download the NLTK resources.
 * The grid and random searches of Notebook 3 take hours, so they are commented out. Their results are read from `grid_results_section3.csv` and `random_search_section3.csv`, which must stay in the main folder.
-* Notebook 4 saves the sentiment scores in `vader_scores.pkl` and `textblob_scores.pkl`, so only the first run is slow.
+* Notebook 4 saves the sentiment scores in `vader_scores.pkl` and `textblob_scores.pkl`, so the first run takes about one hour and the next ones are faster.
 
 ## Main results
 
