@@ -52,15 +52,17 @@ flowchart TD
 
 2. Put `train.csv` and `test.csv` in the `Datasets/` folder.
 3. Run **Notebook 2** first. It creates the three `.pkl` files that the other notebooks read.
-4. Run **Notebook 3** and **Notebook 4**, in any order.
+4. Run **Notebook 3** and **Notebook 4**, in any order. Notebooks 1 and 5 only have text.
 
 Notes:
 
 * An internet connection is needed the first time, to download the NLTK resources.
 * The grid and random searches of Notebook 3 take hours, so they are commented out. Their results are read from `grid_results_section3.csv` and `random_search_section3.csv`, which must stay in the main folder.
-* Notebook 4 saves its scores in `vader_scores.pkl` and `textblob_scores.pkl`, so only the first run is slow.
+* Notebook 4 saves the sentiment scores in `vader_scores.pkl` and `textblob_scores.pkl`, so only the first run is slow.
 
-## Final model
+## Main results
+
+**Genre classification**
 
 TF-IDF of the words and section tags → 10,000 best features (chi-square) → Logistic Regression trained with SGD → one score offset per genre
 
@@ -69,6 +71,14 @@ TF-IDF of the words and section tags → 10,000 best features (chi-square) → L
 | Most frequent genre (baseline) | 0.097 |
 | Validation set | 0.548 |
 | Kaggle | 0.560 |
+
+`rap` is the easiest genre to identify (F1 of 0.87), while `rb` (0.31) and `country` (0.33) are the hardest.
+
+**Sentiment analysis**
+
+* `country` and R&B have the most positive lyrics and `rap` the most negative, but all the genres are close to neutral on average.
+* The lyrics became less positive in all five music genres since the 1980s.
+* The sentiment of a song says almost nothing about its number of views.
 
 ## Other files
 
