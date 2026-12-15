@@ -6,12 +6,10 @@ import numpy as np
 import pandas as pd
 
 # Machine learning
-from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression, SGDClassifier
 from sklearn.metrics import f1_score
 from sklearn.model_selection import ParameterSampler
-from sklearn.naive_bayes import ComplementNB, MultinomialNB
-from sklearn.neural_network import MLPClassifier
+from sklearn.naive_bayes import MultinomialNB
 from sklearn.svm import LinearSVC
 
 
@@ -133,10 +131,6 @@ def make_model(name, params):
         return LinearSVC(class_weight="balanced", random_state=42, **params)
 
 
-
-#########################################################################3
-
-
 def document_vector(word2vec_model, doc):
     """
     Takes a song (list of words) and a word embedding model.
@@ -153,8 +147,6 @@ def document_vector(word2vec_model, doc):
     return np.mean(word2vec_model[words_in_vocab], axis=0)
 
 
-##########################################################################33
-
 def song_frame(songs, lyrics_column):
     """The text columns read by the model, for the given songs."""
     return pd.DataFrame({
@@ -167,7 +159,7 @@ def song_frame(songs, lyrics_column):
 
 
 def fit_features(blocks, fit_frame, apply_frame, y, select_k=None):
-    """docstring"""
+    """Fits every block (and the chi-square selection) on fit_frame and transforms apply_frame."""
     fit_parts, apply_parts = [], []
     for vectorizer, column in blocks.values():
         vectorizer = clone(vectorizer)  # a fresh copy, so the same block can be fitted again later
